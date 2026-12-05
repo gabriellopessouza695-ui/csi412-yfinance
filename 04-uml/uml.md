@@ -1,61 +1,55 @@
 # 5. UML e compreensão do sistema
 
-> Responsável: Arthur. Os diagramas de sequência e de atividades abaixo são rascunhos baseados no código que analisamos; conferir no código antes de entregar. Faltam contexto, classes e pacotes.
+Diagramas feitos pelo Arthur em PlantUML e draw.io, conferidos no código do yfinance 1.8.0 e no nosso fork.
 
-## Diagrama de sequência (rascunho): uma consulta de histórico
+A primeira parte representa o sistema como ele é (os 5 diagramas pedidos no trabalho). A segunda mostra como a nossa evolução (PR #1) entra nele.
 
-```mermaid
-sequenceDiagram
-    participant U as Usuário
-    participant T as Ticker (ticker.py / base.py)
-    participant H as scrapers/history.py
-    participant D as YfData (data.py)
-    participant Y as Yahoo Finance
+## Parte 1: o sistema (yfinance 1.8.0)
 
-    U->>T: Ticker("PETR4.SA").history(period="1mo")
-    T->>H: busca o histórico
-    H->>D: get(url, params)
-    D->>D: _make_request()
-    D->>Y: GET /v1/test/getcrumb (com cookie)
-    Y-->>D: crumb
-    D->>D: _is_valid_crumb(crumb) e salva em self._crumb
-    D->>Y: GET dados (cookie + crumb)
-    Y-->>D: JSON com preços
-    D-->>H: resposta
-    H-->>T: DataFrame
-    T-->>U: DataFrame
-```
+### Diagrama de contexto
 
-## Diagrama de atividades (rascunho): retry no `get()`
+![Diagrama de contexto](sistema_contexto.png)
 
-```mermaid
-flowchart TD
-    A([get chamado]) --> B[_make_request]
-    B --> C{Recebeu 429?}
-    C -- Não --> D{Página de consentimento?}
-    D -- Sim --> E[Aceita o formulário]
-    D -- Não --> F([Devolve a resposta])
-    E --> F
-    C -- Sim --> G[Descarta o crumb]
-    G --> H{Ainda há tentativas?}
-    H -- Sim --> I[Espera 2^tentativa + aleatório]
-    I --> B
-    H -- Não --> J([Lança YFRateLimitError])
-```
+### Diagrama de classes
 
-## Diagramas que faltam
+![Diagrama de classes](sistema_classes.png)
 
-- **Contexto:** usuário/script, yfinance, Yahoo Finance, PyPI (instalação)
-- **Classes:** `Ticker` herda de `TickerBase`; `TickerBase` usa `YfData` e os scrapers; `YfData` usa `SingletonMeta`; `YFRateLimitError` herda de `YFException`
-- **Pacotes:** `yfinance/`, `yfinance/scrapers/`, `yfinance/domain/`, `yfinance/screener/`, `tests/`
+### Diagrama de pacotes
 
-## Correspondências com o código (mínimo de 5)
+![Diagrama de pacotes](sistema_pacotes.png)
+
+### Diagrama de atividades: consulta ao histórico
+
+![Diagrama de atividades](sistema_atividades.png)
+
+### Diagrama de sequência: consulta ao histórico
+
+![Diagrama de sequência](sistema_sequencia.png)
+
+## Parte 2: a evolução (PR #1)
+
+### Contexto com o tratamento de erros
+
+![Contexto com o PR #1](pr1_contexto.png)
+
+### Classes com as alterações do PR #1
+
+![Classes com o PR #1](pr1_classes.jpg)
+
+### Sequência do tratamento do HTTP 429
+
+![Sequência do HTTP 429](pr1_sequencia_429.jpg)
+
+## Correspondências com o código
 
 | Elemento do diagrama | Arquivo / código |
 | --- | --- |
-| Classe `Ticker` | `yfinance/ticker.py` |
-| Classe `TickerBase` | `yfinance/base.py` |
-| Classe `YfData` e método `get()` | `yfinance/data.py` |
-| Atividade "verifica o crumb" | `_is_valid_crumb()` em `yfinance/data.py` |
-| Exceção `YFRateLimitError` | `yfinance/exceptions.py` |
-| Pacote `scrapers` | pasta `yfinance/scrapers/` |
+| Classe `Ticker`, herda de `TickerBase` | `yfinance/ticker.py` (`class Ticker(TickerBase)`) |
+| Classe `TickerBase` e atributo `_data: YfData` | `yfinance/base.py` |
+| Decisão "PriceHistory já foi criado?" (atividades) | `_lazy_load_price_history()` em `yfinance/base.py` |
+| Participante `PriceHistory` (sequência) | `yfinance/scrapers/history.py`, que chama `self._data.get` |
+| Classe `YfData` e método `get()` | `yfinance/data.py`, metaclasse `SingletonMeta` |
+| Função `_is_valid_crumb()` (classes do PR #1) | `yfinance/data.py` |
+| Exceção `YFRateLimitError`, herda de `YFException` | `yfinance/exceptions.py` |
+| Bloco "429 na requisição de dados" (sequência do PR #1) | `_make_request()` lança `YFRateLimitError`; `get()` captura, limpa `self._crumb` e tenta de novo |
+| Pacote "Coletores de dados" | pasta `yfinance/scrapers/` |
