@@ -1,0 +1,52 @@
+# cwd: C:\Users\gabri\comparacao
+# comando: C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe C:\Users\gabri\comparacao\cenarios.py C:\Users\gabri\yfinance-original C:\Users\gabri\comparacao\cenarios_original.json
+
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+Versão testada: C:\Users\gabri\yfinance-original
+yfinance importado de: C:\Users\gabri\yfinance-original\yfinance\__init__.py
+
+== Retry, nível 1: HTTP simulado (pilha real, só session.get é falso) ==
+A. Yahoo responde 429, 429 e depois 200
+   resultado=YFRateLimitError | requisições de dados=2 | requisições getcrumb=2 | sleeps=0
+   self._crumb ao final='AbC.dEf/gHi' | crumb enviado na chamada seguinte='AbC.dEf/gHi'
+B. Yahoo responde sempre 429
+   resultado=YFRateLimitError | requisições de dados=2 | requisições getcrumb=2 | sleeps=0
+   self._crumb ao final='AbC.dEf/gHi' | crumb enviado na chamada seguinte='AbC.dEf/gHi'
+C. getcrumb responde 429 (YFRateLimitError) e depois dados 200
+   resultado=status 200 | requisições de dados=1 | requisições getcrumb=1 | sleeps=0
+   self._crumb ao final='Too Many Requests' | crumb enviado na chamada seguinte='Too Many Requests'
+D. Yahoo responde 200 de primeira
+   resultado=status 200 | requisições de dados=1 | requisições getcrumb=1 | sleeps=0
+   self._crumb ao final='AbC.dEf/gHi' | crumb enviado na chamada seguinte='AbC.dEf/gHi'
+
+== Retry, nível 2: _make_request mockado (como tests/test_retry.py) ==
+A. _make_request devolve 429, 429, 200
+   resultado=status 429 | chamadas a _make_request=1 | sleeps=0
+B. _make_request devolve sempre 429
+   resultado=status 429 | chamadas a _make_request=1 | sleeps=0
+C. _make_request lança YFRateLimitError, depois 200
+   resultado=YFRateLimitError | chamadas a _make_request=1 | sleeps=0
+D. _make_request devolve 200
+   resultado=status 200 | chamadas a _make_request=1 | sleeps=0
+
+== Crumb (chamada direta a _get_crumb_basic / _get_crumb_csrf) ==
+E. JSON de erro da #2495 (HTTP 401)
+   basic: retorno='{"finance":{"result":null,"error":{"code"... | self._crumb='{"finance":{"result":null,"error":{"code"... | 2a chamada='{"finance":{"result":null,"error":{"code"... | getcrumb chamado 1x
+   csrf : retorno='{"finance":{"result":null,"error":{"code"... | self._crumb='{"finance":{"result":null,"error":{"code"... | 2a chamada='{"finance":{"result":null,"error":{"code"... | getcrumb chamado 1x
+F. Texto 'Too Many Requests' (HTTP 429)
+   basic: retorno=YFRateLimitError | self._crumb='Too Many Requests' | 2a chamada='Too Many Requests' | getcrumb chamado 1x
+   csrf : retorno=YFRateLimitError | self._crumb='Too Many Requests' | 2a chamada='Too Many Requests' | getcrumb chamado 1x
+G1. HTML <html lang="en"> (HTTP 200)
+   basic: retorno='<html lang="en"><body>Oops</body></html>' | self._crumb='<html lang="en"><body>Oops</body></html>' | 2a chamada='<html lang="en"><body>Oops</body></html>' | getcrumb chamado 1x
+   csrf : retorno='<html lang="en"><body>Oops</body></html>' | self._crumb='<html lang="en"><body>Oops</body></html>' | 2a chamada='<html lang="en"><body>Oops</body></html>' | getcrumb chamado 1x
+G2. HTML <!DOCTYPE html> (HTTP 200)
+   basic: retorno=None | self._crumb='<!DOCTYPE html><html><body>Oops</body></h... | 2a chamada='<!DOCTYPE html><html><body>Oops</body></h... | getcrumb chamado 1x
+   csrf : retorno=None | self._crumb='<!DOCTYPE html><html><body>Oops</body></h... | 2a chamada='<!DOCTYPE html><html><body>Oops</body></h... | getcrumb chamado 1x
+H. Texto vazio (HTTP 200)
+   basic: retorno='' | self._crumb='' | 2a chamada='' | getcrumb chamado 1x
+   csrf : retorno=None | self._crumb='' | 2a chamada='' | getcrumb chamado 1x
+I. Crumb válido AbC.dEf/gHi (HTTP 200)
+   basic: retorno='AbC.dEf/gHi' | self._crumb='AbC.dEf/gHi' | 2a chamada='AbC.dEf/gHi' | getcrumb chamado 1x
+   csrf : retorno='AbC.dEf/gHi' | self._crumb='AbC.dEf/gHi' | 2a chamada='AbC.dEf/gHi' | getcrumb chamado 1x
+
+# código de saída: 0

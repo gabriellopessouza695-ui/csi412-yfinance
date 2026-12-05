@@ -1,0 +1,31 @@
+# cwd: C:\Users\gabri\yfinance
+# comando: C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe -m pytest -p no:cacheprovider -v --tb=short C:\Users\gabri\comparacao\testes_copiados\test_retry.py C:\Users\gabri\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe
+[comparacao] yfinance importado de: C:\Users\gabri\yfinance\yfinance\__init__.py
+rootdir: C:\Users\gabri
+plugins: platformdirs-4.14.5
+collecting ... collected 11 items
+
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_esgota_tentativas_e_lanca_erro PASSED [  9%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_espera_cresce_exponencialmente PASSED [ 18%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429 PASSED [ 27%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429_no_crumb PASSED [ 36%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_sucesso_na_primeira_tentativa PASSED [ 45%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved PASSED [ 54%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved PASSED [ 63%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper PASSED [ 72%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved PASSED [ 81%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved PASSED [ 90%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused PASSED [100%]
+
+=================== 11 passed, 28 subtests passed in 0.07s ====================
+
+# código de saída: 0

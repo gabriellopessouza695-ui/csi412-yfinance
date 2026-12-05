@@ -1,0 +1,162 @@
+# cwd: C:\Users\gabri\yfinance-original
+# comando: C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe -m pytest -p no:cacheprovider -v --tb=short C:\Users\gabri\comparacao\testes_copiados\test_retry.py C:\Users\gabri\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe
+[comparacao] yfinance importado de: C:\Users\gabri\yfinance-original\yfinance\__init__.py
+rootdir: C:\Users\gabri
+plugins: platformdirs-4.14.5
+collecting ... collected 11 items
+
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_esgota_tentativas_e_lanca_erro FAILED [  9%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_espera_cresce_exponencialmente FAILED [ 18%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429 FAILED [ 27%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429_no_crumb FAILED [ 36%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_sucesso_na_primeira_tentativa PASSED [ 45%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved PASSED [ 54%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved PASSED [ 63%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper FAILED [ 72%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved PASSED [ 81%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved PASSED [ 90%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused PASSED [100%]
+
+================================== FAILURES ===================================
+___________ TestRetryRateLimit.test_esgota_tentativas_e_lanca_erro ____________
+..\comparacao\testes_copiados\test_retry.py:48: in test_esgota_tentativas_e_lanca_erro
+    self.data.get(URL, max_retries=3)
+yfinance\utils.py:124: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: YfData.get() got an unexpected keyword argument 'max_retries'
+___________ TestRetryRateLimit.test_espera_cresce_exponencialmente ____________
+..\comparacao\testes_copiados\test_retry.py:64: in test_espera_cresce_exponencialmente
+    self.data.get(URL, max_retries=4)
+yfinance\utils.py:124: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: YfData.get() got an unexpected keyword argument 'max_retries'
+__________________ TestRetryRateLimit.test_recupera_apos_429 __________________
+..\comparacao\testes_copiados\test_retry.py:38: in test_recupera_apos_429
+    r = self.data.get(URL, max_retries=3)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yfinance\utils.py:124: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: YfData.get() got an unexpected keyword argument 'max_retries'
+_____________ TestRetryRateLimit.test_recupera_apos_429_no_crumb ______________
+..\comparacao\testes_copiados\test_retry.py:55: in test_recupera_apos_429_no_crumb
+    r = self.data.get(URL, max_retries=3)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+yfinance\utils.py:124: in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: YfData.get() got an unexpected keyword argument 'max_retries'
+_ TestCrumbValidation.test_empty_crumb_is_not_saved (method='_get_crumb_basic', text='') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:208: in test_empty_crumb_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '' is not None
+_ TestCrumbValidation.test_empty_crumb_is_not_saved (method='_get_crumb_basic', text='   ') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:208: in test_empty_crumb_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '   ' is not None
+_ TestCrumbValidation.test_empty_crumb_is_not_saved (method='_get_crumb_csrf', text='') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:209: in test_empty_crumb_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: '' is not None
+_ TestCrumbValidation.test_empty_crumb_is_not_saved (method='_get_crumb_csrf', text='   ') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:208: in test_empty_crumb_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '   ' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_basic', page='<html><body>Oops</body></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:201: in test_html_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: '<html><body>Oops</body></html>' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_basic', page='<html lang="en"><body>Oops</body></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:200: in test_html_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '<html lang="en"><body>Oops</body></html>' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_basic', page='<!DOCTYPE html><html></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:201: in test_html_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: '<!DOCTYPE html><html></html>' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_csrf', page='<html><body>Oops</body></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:201: in test_html_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: '<html><body>Oops</body></html>' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_csrf', page='<html lang="en"><body>Oops</body></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:200: in test_html_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '<html lang="en"><body>Oops</body></html>' is not None
+_ TestCrumbValidation.test_html_is_not_saved (method='_get_crumb_csrf', page='<!DOCTYPE html><html></html>') _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:201: in test_html_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: '<!DOCTYPE html><html></html>' is not None
+_______________ TestCrumbValidation.test_is_valid_crumb_helper ________________
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:212: in test_is_valid_crumb_helper
+    self.assertTrue(_is_valid_crumb("AbC.dEf/gHi"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not callable
+_ TestCrumbValidation.test_json_error_is_not_saved (method='_get_crumb_basic', status=401) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:180: in test_json_error_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '{"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Cookie"}}}' is not None
+_ TestCrumbValidation.test_json_error_is_not_saved (method='_get_crumb_basic', status=200) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:180: in test_json_error_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '{"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Cookie"}}}' is not None
+_ TestCrumbValidation.test_json_error_is_not_saved (method='_get_crumb_csrf', status=401) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:180: in test_json_error_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '{"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Cookie"}}}' is not None
+_ TestCrumbValidation.test_json_error_is_not_saved (method='_get_crumb_csrf', status=200) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:180: in test_json_error_is_not_saved
+    self.assertIsNone(getattr(self.data, method)())
+E   AssertionError: '{"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Cookie"}}}' is not None
+_ TestCrumbValidation.test_too_many_requests_is_not_saved (method='_get_crumb_basic', status=429) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:190: in test_too_many_requests_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: 'Too Many Requests' is not None
+_ TestCrumbValidation.test_too_many_requests_is_not_saved (method='_get_crumb_basic', status=200) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:190: in test_too_many_requests_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: 'Too Many Requests' is not None
+_ TestCrumbValidation.test_too_many_requests_is_not_saved (method='_get_crumb_csrf', status=429) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:190: in test_too_many_requests_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: 'Too Many Requests' is not None
+_ TestCrumbValidation.test_too_many_requests_is_not_saved (method='_get_crumb_csrf', status=200) _
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py:190: in test_too_many_requests_is_not_saved
+    self.assertIsNone(self.data._crumb)
+E   AssertionError: 'Too Many Requests' is not None
+=========================== short test summary info ===========================
+FAILED ..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_esgota_tentativas_e_lanca_erro
+FAILED ..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_espera_cresce_exponencialmente
+FAILED ..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429
+FAILED ..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429_no_crumb
+SUBFAILED(method='_get_crumb_basic', text='') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved
+SUBFAILED(method='_get_crumb_basic', text='   ') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', text='') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', text='   ') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved
+SUBFAILED(method='_get_crumb_basic', page='<html><body>Oops</body></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+SUBFAILED(method='_get_crumb_basic', page='<html lang="en"><body>Oops</body></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+SUBFAILED(method='_get_crumb_basic', page='<!DOCTYPE html><html></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', page='<html><body>Oops</body></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', page='<html lang="en"><body>Oops</body></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', page='<!DOCTYPE html><html></html>') ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved
+FAILED ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper
+SUBFAILED(method='_get_crumb_basic', status=401) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved
+SUBFAILED(method='_get_crumb_basic', status=200) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', status=401) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', status=200) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved
+SUBFAILED(method='_get_crumb_basic', status=429) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved
+SUBFAILED(method='_get_crumb_basic', status=200) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', status=429) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved
+SUBFAILED(method='_get_crumb_csrf', status=200) ..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved
+=============== 23 failed, 6 passed, 2 subtests passed in 0.43s ===============
+
+# código de saída: 1

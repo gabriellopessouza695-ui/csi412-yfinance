@@ -1,0 +1,37 @@
+# cwd: C:\Users\gabri\yfinance
+# comando: C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe -m pytest -p no:cacheprovider -v --tb=line -rfE C:\Users\gabri\comparacao\testes_copiados\test_retry.py C:\Users\gabri\comparacao\testes_copiados\test_cookie_crumb_degradation.py
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\gabri\AppData\Local\Programs\Python\Python312\python.exe
+[comparacao] yfinance importado de: C:\Users\gabri\yfinance\yfinance\__init__.py
+rootdir: C:\Users\gabri
+plugins: platformdirs-4.14.5
+collecting ... collected 17 items
+
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_esgota_tentativas_e_lanca_erro PASSED [  5%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_espera_cresce_exponencialmente PASSED [ 11%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429 PASSED [ 17%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_recupera_apos_429_no_crumb PASSED [ 23%]
+..\comparacao\testes_copiados\test_retry.py::TestRetryRateLimit::test_sucesso_na_primeira_tentativa PASSED [ 29%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_custom_proxies_not_overwritten PASSED [ 35%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_fc_yahoo_timeout_is_not_fatal PASSED [ 41%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_getcrumb_429_degrades_to_no_crumb_request PASSED [ 47%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_make_request_does_not_wipe_session_proxies PASSED [ 52%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_target_429_still_raises_rate_limit PASSED [ 58%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCookieFetchDegradation::test_transient_crumb_failure_degrades PASSED [ 64%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_empty_crumb_is_not_saved PASSED [ 70%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_html_is_not_saved PASSED [ 76%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_is_valid_crumb_helper PASSED [ 82%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_json_error_is_not_saved PASSED [ 88%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_too_many_requests_is_not_saved PASSED [ 94%]
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused 
+..\comparacao\testes_copiados\test_cookie_crumb_degradation.py::TestCrumbValidation::test_valid_crumb_is_saved_and_reused PASSED [100%]
+
+=================== 17 passed, 28 subtests passed in 4.12s ====================
+
+# código de saída: 0
