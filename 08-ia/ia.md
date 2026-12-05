@@ -1,51 +1,38 @@
 # 9. Uso de inteligência artificial
 
-## Ferramentas
+## Ferramentas e objetivo
 
-| Ferramenta | Para quê |
+| Ferramenta | Uso |
 | --- | --- |
-| Claude (chat, claude.ai) | Escolher o projeto, entender o código, pesquisar issues, explicar conceitos, revisar textos, montar o roteiro |
-| Claude Code | Analisar pontos frágeis no código, implementar a validação do crumb, comparar a versão original com a nossa |
-
-## Objetivos
-
-- Escolher um software livre de mercado financeiro que atendesse às regras do trabalho
-- Entender a arquitetura do yfinance e o fluxo de uma requisição
-- Encontrar evidências (issues, releases, discussões)
-- Ajudar a escrever e entender o código e os testes
-- Revisar a documentação
+| Claude (chat) | Compreensão de código e de conceitos (crumb, backoff, mock), pesquisa de issues e revisão textual |
+| Claude Code | Análise do código, geração de alternativas de melhoria, implementação da validação do crumb |
 
 ## Principais prompts
 
-1. "Analise o projeto [enunciado] e sugira softwares livres em Python ou Java voltados ao mercado de ações que cumpram as regras."
-2. "Qual issue seria mais fácil e ao mesmo tempo relevante para resolver em dupla?"
-3. "Explique linha por linha o código que alocamos no `get()`."
-4. Para o Claude Code: análise de pontos frágeis ligados às issues #2486 e #2495, citando arquivo e linha, sem alterar arquivos.
-5. Para o Claude Code: "Implemente somente a validação do crumb antes de salvar [...] Não faça commit."
-6. Para o Claude Code: comparar a versão original (commit `2492a85`) com a nossa nos mesmos cenários e gerar um relatório.
+1. Pedir sugestões de softwares livres de mercado financeiro que cumprissem as regras do trabalho.
+2. Pedir a explicação, linha por linha, do método `YfData.get()` e do fluxo do crumb.
+3. Pedir ao Claude Code uma análise de pontos frágeis ligados às issues #2486 e #2495, citando arquivo e linha, sem alterar arquivos.
+4. Pedir ao Claude Code a implementação apenas da validação do crumb e a comparação com o commit original `2492a85`.
 
-## Resultados usados
+## Resultados utilizados
 
-- Escolha do yfinance e a ideia do retry com backoff exponencial e jitter
-- Estrutura do retry no `get()` e os 5 testes de `test_retry.py`
-- Proposta 1 do Claude Code (validar o crumb antes de salvar), escolhida entre 5 alternativas
-- Os scripts de comparação entre a versão original e a nossa
-- Revisão e organização dos textos
+- A escolha do yfinance e a ideia do retry com backoff e jitter, que implementamos no `get()`
+- A validação do crumb (`_is_valid_crumb()`), escolhida por nós entre 5 alternativas sugeridas
+- Os scripts de comparação da pasta `06-implementacao/comparacao/`
 
 ## Resultados descartados ou corrigidos
 
-| O que a IA disse | O que verificamos | Como |
-| --- | --- | --- |
-| Usar `logger.warning(...)` | Não existe `logger` em `data.py`; o projeto usa `utils.get_yf_logger()` | Erro no editor e busca no arquivo |
-| `raise YFRateLimitError("mensagem")` | O projeto sempre lança sem mensagem: `raise YFRateLimitError()` | Busca por `YFRateLimitError` no arquivo |
-| As issues #2422 e #2480 estavam abertas | Estavam fechadas | Abrimos as issues no GitHub |
-| O `except` do `get()` capturava o 429 da busca do crumb | O `_make_request()` já absorve esse erro; o que chega ao `get()` é o 429 da requisição de dados | Leitura do `_make_request()` feita com o Claude Code |
-| Sugestões de issues novas (como a #3009, sobre pandas) | Descartadas por não terem relação com o nosso tema | Decisão nossa, para manter a proposta coerente |
+| O que a IA sugeriu | O que verificamos |
+| --- | --- |
+| Usar `logger.warning(...)` | Não existe `logger` em `data.py`; o projeto usa `utils.get_yf_logger()` |
+| `raise YFRateLimitError("mensagem")` | O projeto sempre lança sem mensagem |
+| As issues #2422 e #2480 estariam abertas | Estavam fechadas |
+| O `except` do `get()` capturaria o 429 da busca do crumb | O `_make_request()` já absorve esse erro; ao `get()` chega o 429 da requisição de dados |
+| A issue #1675 seria a troca do sqlite3 pelo peewee | É um hotfix de banco; a troca é o commit `7d6d856` |
 
 ## Como verificamos
 
-- **Código:** conferimos cada trecho citado no VS Code, pelo Source Control e com `git diff 2492a85 -- yfinance/data.py`.
-- **Testes:** rodamos os testes nós mesmos e fizemos o teste de quebrar de propósito: alterar uma regra da validação e ver qual teste falha.
-- **Comparação:** rodamos os mesmos cenários na versão original e na nossa.
-- **Issues e releases:** abrimos cada link no GitHub e conferimos status e data.
-- **Suíte completa:** as falhas foram rodadas também na versão original para confirmar que não vinham da nossa mudança.
+- Conferimos cada trecho no código (`git diff 2492a85 -- yfinance/data.py`)
+- Rodamos os testes nós mesmos e alteramos regras da validação de propósito para ver os testes falharem
+- Rodamos os mesmos cenários na versão original e na nossa
+- Abrimos cada issue e commit no GitHub para conferir status e data

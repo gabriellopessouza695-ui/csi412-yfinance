@@ -9,7 +9,7 @@ Em todos os cenários do caminho normal (D e I), as duas versões se comportam i
 | Versão | Pasta | Código |
 | --- | --- | --- |
 | Original | `yfinance-original\`: git worktree criado ao lado do fork clonado (seção 6) | commit `2492a853aee975b4f39f230ad763298f039e37ae` — "Merge pull request #3037", 1.8.0 |
-| Nossa | `yfinance\`: pasta do fork clonado | branch `feature/retry-rate-limit`: commits `cbcdd1a` e `81f1cfe` (retry) + alterações não commitadas em `yfinance/data.py` (validação do crumb) |
+| Nossa | `yfinance\`: pasta do fork clonado | branch `feature/retry-rate-limit`: commits `cbcdd1a` e `81f1cfe` (retry), `998becd` (validação do crumb) e `100eb40` (ajuste de comentários) |
 
 **Como o commit original foi escolhido:** `git merge-base HEAD main` devolve `2492a85`, o ponto onde a branch saiu da `main`.
 
@@ -73,7 +73,7 @@ A tabela completa gerada automaticamente, com todas as colunas, está em [`tabel
 
 ## 4. Testes vermelho/verde
 
-Foram rodados `test_retry.py` (5 testes) e a classe `TestCrumbValidation` (6 testes, 28 subtestes) contra as duas versões, a partir de cópias em `testes_copiados/` (pasta gerada pelo `rodar_tudo.py`; não está neste repositório).
+Foram rodados `test_retry.py` (5 testes) e a classe `TestCrumbValidation` (6 testes, 28 subtestes) contra as duas versões, a partir de cópias em [`testes_copiados/`](testes_copiados/) (pasta `06-implementacao/comparacao/testes_copiados/` deste repositório, gerada pelo `rodar_tudo.py`).
 
 | Versão | Resultado | Arquivo |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Foram rodados `test_retry.py` (5 testes) e a classe `TestCrumbValidation` (6 tes
 
 Totais das saídas salvas ([`regressao_original.txt`](regressao_original.txt) e [`regressao_nossa.txt`](regressao_nossa.txt), sem `test_ticker.py`): original com 23 falhas, 12 testes aprovados e 2 subtestes aprovados; nossa com 17 testes aprovados, 28 subtestes aprovados e 0 falhas.
 
-**Pendente:** para completar a regressão do `test_ticker.py`, rode o comando completo da seção 6 sem `--sem-ticker`. Como esse teste depende da rede, compare os **nomes** dos testes que falham nas duas versões, não só a quantidade. Uma falha que aparece nas duas versões vem do Yahoo ou do ambiente, não da mudança.
+**Limitação:** a regressão do `test_ticker.py` não foi concluída porque esse arquivo acessa o Yahoo de verdade. Os demais testes desta comparação não dependem de rede.
 
 ## 6. Como reproduzir
 
@@ -121,7 +121,7 @@ Os scripts esperam três pastas lado a lado. O `rodar_tudo.py` procura `..\yfina
 └── comparacao\          cópia da pasta 06-implementacao/comparacao/ deste repositório
 ```
 
-Todos os comandos são para PowerShell e rodam a partir da `<pasta de trabalho>`. Nenhum deles altera os repositórios: as saídas vão para `comparacao\`. Os arquivos `.json` e a pasta `testes_copiados\` são gerados pelo `rodar_tudo.py` e não estão neste repositório.
+Todos os comandos são para PowerShell e rodam a partir da `<pasta de trabalho>`. Nenhum deles altera os repositórios: as saídas vão para `comparacao\`. Os arquivos `.json` são gerados pelo `rodar_tudo.py` e não estão neste repositório. A pasta `testes_copiados\` está em `06-implementacao/comparacao/testes_copiados/`; o `rodar_tudo.py` a recria a cada execução.
 
 1. Criar a versão original (só uma vez):
 
@@ -185,4 +185,4 @@ git -C yfinance worktree remove ..\yfinance-original
 | [`vermelho_verde_original.txt`](vermelho_verde_original.txt) / [`vermelho_verde_nossa.txt`](vermelho_verde_nossa.txt) | Saída bruta do pytest (passo 4) |
 | [`regressao_original.txt`](regressao_original.txt) / [`regressao_nossa.txt`](regressao_nossa.txt) | Saída bruta do pytest (passo 5, sem `test_ticker.py`) |
 
-A pasta `testes_copiados\` não está aqui: o `rodar_tudo.py` a cria com cópias dos testes do fork e um `conftest.py` que imprime de onde o yfinance foi importado.
+A pasta [`testes_copiados/`](testes_copiados/) (`06-implementacao/comparacao/testes_copiados/`) tem as cópias dos testes do fork usadas nas duas versões e um `conftest.py` que imprime de onde o yfinance foi importado. O `rodar_tudo.py` a recria a cada execução.
