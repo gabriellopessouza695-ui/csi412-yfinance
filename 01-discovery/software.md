@@ -1,6 +1,6 @@
 # 3.1 O que é o software
 
-> Responsável: Arthur. Rascunho inicial; conferir e completar.
+> Responsável: Arthur.
 
 ## Visão geral
 
@@ -19,9 +19,9 @@
 **Persona 1: Ana, analista de investimentos**
 - Usa Python no dia a dia e acompanha uma carteira de ações.
 - **JTBD:** quando preciso comparar o desempenho de várias ações, quero baixar o histórico delas de uma vez, para analisar sem copiar dados à mão.
+- **Evidência:** a issue [#2614](https://github.com/ranaroussi/yfinance/issues/2614), de um usuário baixando 100 tickers de uma vez com `yf.download()`.
 
 **Persona 2: Lucas, estudante de ciência da computação**
 - Faz projetos de aprendizado de máquina com séries temporais.
 - **JTBD:** quando estou montando um modelo de previsão, quero dados gratuitos e fáceis de carregar num DataFrame, para focar no modelo e não na coleta.
-
-> Para não "inventar usuários": ligar cada persona a evidências reais, como as próprias issues (#2614, usuário baixando 100 tickers; #2486, usuário montando cache) ou o uso em cursos e tutoriais.
+- **Evidência:** o próprio [README](https://github.com/ranaroussi/yfinance/blob/main/README.md) (linhas 22 a 24) diz que a biblioteca é "intended for research and educational purposes".
