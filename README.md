@@ -61,3 +61,4 @@ Resultado esperado: 17 testes passando (5 de retry e 12 de crumb).
 | `06-implementacao/` | Código, testes, comparação e evidências | 7 |
 | `07-etica/` | Questões éticas | 8 |
 | `08-ia/` | Registro do uso de IA (`ia.md`) | 9 |
+| `apresentacao/` | Slides da apresentação ([`slides_yfinance.pdf`](apresentacao/slides_yfinance.pdf)) | 11 |
