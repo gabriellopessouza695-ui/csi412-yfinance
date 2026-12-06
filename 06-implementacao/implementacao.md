@@ -182,11 +182,18 @@ git diff 2492a85 -- yfinance/data.py
 python comparacao/rodar_tudo.py --sem-ticker
 ```
 
+## Revisão de código
+
+O Arthur revisou o PR #1 e apontou que `test_espera_cresce_exponencialmente` só verificava se as esperas cresciam, então um backoff linear também passaria. Conferimos trocando o backoff por linear (1, 2, 3 s): o teste antigo continuava passando. Corrigimos fixando o jitter em 0 com mock e conferindo os valores exatos `[1, 2, 4]` (commit `c466e6d`). Depois disso ele aprovou o PR, e fizemos o merge na `main` do fork (commit `995d419`).
+
 ## Evidências (pasta `evidencias/`)
 
-- [ ] `pytest_antes.png`: suíte antes da mudança
-- [ ] `pytest_retry.png`: 5 testes de retry passando
-- [ ] `pytest_crumb.png`: 12 testes de crumb passando
-- [ ] `comparacao.png`: saída da comparação original x nossa
-- [ ] `pull_request.png`, `commits.png`, `files_changed.png`
-- [ ] `aprovacao.png`: aprovação do Arthur
+| Arquivo | O que mostra |
+| --- | --- |
+| [`pytest_17_passed.png`](evidencias/pytest_17_passed.png) | Os 17 testes da mudança passando, já com o teste ajustado na revisão |
+| [`data_py_contra_original.png`](evidencias/data_py_contra_original.png) | `git diff` do `data.py` contra a versão original e as linhas de `_is_valid_crumb` e `max_retries` |
+| [`revisao_arthur.png`](evidencias/revisao_arthur.png) | Comentário de revisão do Arthur no PR #1 |
+| [`commit_correcao_c466e6d.png`](evidencias/commit_correcao_c466e6d.png) | Commit e push da correção pedida na revisão |
+| [`aprovacao_arthur.png`](evidencias/aprovacao_arthur.png) | Aprovação do Arthur antes do merge |
+
+As saídas completas dos testes e da comparação com a versão original estão em texto na pasta [`comparacao/`](comparacao/).

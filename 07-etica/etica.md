@@ -4,7 +4,7 @@
 
 **O problema.** O yfinance não é do Yahoo. Ele acessa endereços que não foram feitos para programas, imitando um navegador. O próprio README (linhas 22 a 24) avisa: "yfinance is **not** affiliated, endorsed, or vetted by Yahoo, Inc. [...] and is intended for research and educational purposes", e pede que o usuário consulte os termos de uso do Yahoo.
 
-Mesmo assim, tem gente tomando decisão de investimento com esses dados. Se o Yahoo muda algo e a biblioteca devolve um dado errado ou incompleto, a pessoa pode perder dinheiro sem saber o motivo. Exemplos reais disso no projeto: a issue #2070, mostra que o "Adjusted Close" não bate com o retorno total exibido no Yahoo, e a #3049 mostra um efeito colateral de desempenho introduzido na 1.8.0.
+Mesmo assim, tem gente tomando decisão de investimento com esses dados. Se o Yahoo muda algo e a biblioteca devolve um dado errado ou incompleto, a pessoa pode perder dinheiro sem saber o motivo. Exemplos reais disso no projeto: a issue #2070 mostra que o "Adjusted Close" não bate com o retorno total exibido no Yahoo, e a #3049 mostra um efeito colateral de desempenho introduzido na 1.8.0.
 
 **Responsabilidade do engenheiro.** Deixar claro que não é uma fonte oficial nem garantida, não vender a ferramenta como algo que ela não é, e avisar quando um dado pode estar incompleto, em vez de falhar em silêncio.
 
