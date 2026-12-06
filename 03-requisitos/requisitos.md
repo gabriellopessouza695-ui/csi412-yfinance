@@ -16,7 +16,7 @@
 | # | Requisito | Evidência |
 | --- | --- | --- |
 | RNF1 | **Resiliência:** a biblioteca deve se recuperar de bloqueios temporários do Yahoo sem quebrar o programa | Issues #2486 e #2495; antes não existia; implementado por nós em `YfData.get()` (`yfinance/data.py`) |
-| RNF2 | **Segurança em threads:** o cache local deve funcionar com downloads paralelos | Release 0.2.29: "Replace sqlite3 with peewee for 100% thread-safety" (#1675); `yfinance/cache.py` |
+| RNF2 | **Segurança em threads:** o cache local deve funcionar com downloads paralelos | Commit `7d6d856` "Replace sqlite3 with peewee for 100% thread-safety" (03/09/2023), incluído na release 0.2.29; `yfinance/cache.py` |
 | RNF3 | **Instalação leve:** dependências pesadas só são exigidas por quem usa a função | `yfinance/scrapers/history.py`, linhas 1392–1393: "Only import scipy if users actually want function. To avoid adding it to dependencies." |
 | RNF4 | **Configurabilidade de rede:** o usuário pode definir novas tentativas para falhas de conexão | `YfConfig.network.retries` em `yfinance/config.py`, linha 32 (padrão 0) |
 

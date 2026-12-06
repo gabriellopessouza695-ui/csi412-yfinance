@@ -28,7 +28,7 @@
 | `raise YFRateLimitError("mensagem")` | O projeto sempre lança sem mensagem |
 | As issues #2422 e #2480 estariam abertas | Estavam fechadas |
 | O `except` do `get()` capturaria o 429 da busca do crumb | O `_make_request()` já absorve esse erro; ao `get()` chega o 429 da requisição de dados |
-| A issue #1675 seria a troca do sqlite3 pelo peewee | É um hotfix de banco; a troca é o commit `7d6d856` |
+| O PR #1675 seria a troca do sqlite3 pelo peewee | É um hotfix de banco; a troca é o commit `7d6d856` |
 
 ## Como verificamos
 

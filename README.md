@@ -35,14 +35,13 @@ Detalhes em [`05-evolucao/`](05-evolucao/proposta.md) e [`06-implementacao/`](06
 
 ## Como rodar a intervenção
 
-Código no nosso fork: `https://github.com/gabriellopessouza695-ui/yfinance` (branch `feature/retry-rate-limit`).
+Código no nosso fork: `https://github.com/gabriellopessouza695-ui/yfinance` (branch `feature/retry-rate-limit`, revisada pelo Arthur e mergeada na `main`).
 
 Pull request: https://github.com/gabriellopessouza695-ui/yfinance/pull/1
 
 ```bash
 git clone https://github.com/gabriellopessouza695-ui/yfinance.git
 cd yfinance
-git checkout feature/retry-rate-limit
 pip install -e .
 pip install pytest
 python -m pytest tests/test_retry.py tests/test_cookie_crumb_degradation.py -v
