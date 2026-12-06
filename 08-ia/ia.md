@@ -4,7 +4,7 @@
 
 | Ferramenta | Uso |
 | --- | --- |
-| Claude (chat) | Compreensão de código e de conceitos (crumb, backoff, mock), pesquisa de issues, revisão textual, revisão dos diagramas UML contra o código, organização do `uml.md` e montagem dos slides |
+| Claude (chat) | Compreensão de código e de conceitos (crumb, backoff, mock), pesquisa de issues, revisão textual, revisão dos diagramas UML contra o código, organização do `uml.md`, montagem dos slides e redesenho dos diagramas em PlantUML para os slides, a partir dos diagramas do Arthur |
 | Claude Code | Análise do código, geração de alternativas de melhoria, implementação da validação do crumb e comparação entre a versão original e a nossa |
 
 ## Principais prompts
