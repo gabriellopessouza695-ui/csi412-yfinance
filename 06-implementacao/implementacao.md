@@ -188,12 +188,10 @@ O Arthur revisou o PR #1 e apontou que `test_espera_cresce_exponencialmente` só
 
 ## Evidências (pasta `evidencias/`)
 
-| Arquivo | O que mostra |
-| --- | --- |
-| [`pytest_17_passed.png`](evidencias/pytest_17_passed.png) | Os 17 testes da mudança passando, já com o teste ajustado na revisão |
-| [`data_py_contra_original.png`](evidencias/data_py_contra_original.png) | `git diff` do `data.py` contra a versão original e as linhas de `_is_valid_crumb` e `max_retries` |
-| [`revisao_arthur.png`](evidencias/revisao_arthur.png) | Comentário de revisão do Arthur no PR #1 |
-| [`commit_correcao_c466e6d.png`](evidencias/commit_correcao_c466e6d.png) | Commit e push da correção pedida na revisão |
-| [`aprovacao_arthur.png`](evidencias/aprovacao_arthur.png) | Aprovação do Arthur antes do merge |
+Prints do terminal e do GitHub, organizados em [`evidencias/README.md`](evidencias/README.md):
 
-As saídas completas dos testes e da comparação com a versão original estão em texto na pasta [`comparacao/`](comparacao/).
+- **Testes:** os 17 testes passando na `main` depois do merge e os testes de retry falhando na versão original
+- **Código:** o `data.py` comparado com a versão original e o histórico de commits até o merge
+- **Fluxo no GitHub:** o PR mergeado, os arquivos alterados, a revisão do Arthur, o commit da correção e a aprovação
+
+As saídas completas da comparação com a versão original estão em texto na pasta [`comparacao/`](comparacao/).
